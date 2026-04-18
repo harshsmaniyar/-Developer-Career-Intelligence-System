@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevAudit - Career Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="container">
+        <header>
+            <h1>DevAudit</h1>
+            <p>Brutally honest career intelligence for developers</p>
+        </header>
+
+        <section class="ingestion">
+            <input type="text" id="githubUsername" placeholder="Enter GitHub Username">
+            <input type="text" id="liveAppUrl" placeholder="Live App URL (optional)">
+            <button id="startAuditBtn">Start 360° Audit</button>
+        </section>
+
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Analyzing profile, repositories, and live applications... This may take up to 2 minutes.</p>
+        </div>
+
+        <main id="dashboard" class="hidden">
+            <div class="summary-cards">
+                <div class="card">
+                    <h3>Overall Skill Level</h3>
+                    <p id="skillLevel" class="large-text">-</p>
+                </div>
+                <div class="card">
+                    <h3>Market Percentile</h3>
+                    <p id="percentile" class="large-text">-</p>
+                </div>
+                <div class="card">
+                    <h3>Salary Gap</h3>
+                    <p id="salaryGap" class="large-text">-</p>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-link active" onclick="openTab(event, 'CodeAnalysis')">Code Analysis</button>
+                <button class="tab-link" onclick="openTab(event, 'LiveAppAudit')">Live App Audit</button>
+                <button class="tab-link" onclick="openTab(event, 'JobMarketFit')">Job Market Fit</button>
+                <button class="tab-link" onclick="openTab(event, 'Roadmap')">90-Day Roadmap</button>
+                <button class="tab-link" onclick="openTab(event, 'Resume')">Rewritten Resume</button>
+            </div>
+
+            <div id="CodeAnalysis" class="tab-content active">
+                <h2>GitHub Repository Audit</h2>
+                <div id="repoList"></div>
+            </div>
+
+            <div id="LiveAppAudit" class="tab-content">
+                <h2>Lighthouse Performance & Quality</h2>
+                <div id="lighthouseResults"></div>
+            </div>
+
+            <div id="JobMarketFit" class="tab-content">
+                <h2>Market Comparison</h2>
+                <div id="marketComparison"></div>
+            </div>
+
+            <div id="Roadmap" class="tab-content">
+                <h2>Personalized Learning Roadmap</h2>
+                <div id="roadmapList"></div>
+            </div>
+
+            <div id="Resume" class="tab-content">
+                <h2>Generated Resume Bullets</h2>
+                <ul id="resumeBullets"></ul>
+                <button id="rewriteResumeBtn">Regenerate Bullets</button>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
